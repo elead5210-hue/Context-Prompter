@@ -42,8 +42,17 @@ function createList(entries) {
     const li = document.createElement("li");
     li.className = "entry-list-item";
     li.dataset.id = String(entry.id);
+    // Fixed top-right actions area; later goals add buttons here.
+    const actions = document.createElement("div");
+    actions.className = "entry-list-item-actions";
+
+    // Scrollable text body, kept separate so the actions stay fixed.
+    const body = document.createElement("div");
+    body.className = "entry-list-item-body";
     // textContent keeps user-entered content from being parsed as HTML.
-    li.textContent = getEntryText(entry);
+    body.textContent = getEntryText(entry);
+
+    li.append(actions, body);
     ul.appendChild(li);
   }
 

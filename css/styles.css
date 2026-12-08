@@ -121,6 +121,27 @@ li {
   margin: 0;
 }
 
+.entry-list-item {
+  position: relative;
+}
+
+.entry-list-item-actions {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  z-index: 1;
+}
+
+.entry-list-item-body {
+  max-height: 8rem;
+  overflow-y: auto;
+  padding-right: 3rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .entry-list-empty,
 .entry-list-error {
   margin: 0;
