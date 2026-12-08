@@ -2,7 +2,7 @@
 // Plain ES module; no bundler or transpiler required.
 
 const DB_NAME = "context-prompter";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORE_NAME = "entries";
 
 // Stores holding items extracted from entries by the AI. Every record has an
@@ -14,6 +14,15 @@ const SUBJECTS_STORE = "subjects";
 const OBJECTS_STORE = "objects";
 const ACTIONS_STORE = "actions";
 const EXTRACTED_STORES = [ENTITIES_STORE, SUBJECTS_STORE, OBJECTS_STORE, ACTIONS_STORE];
+
+// Stores for captured form data. These are keyed by normalized entity type and
+// entity name rather than by entity record id, because re-importing an entry
+// recreates entity records and must not lose what the user has captured.
+//   form-schemas   -> one record per entity type, keyPath `typeKey`
+//   entity-details -> one record per entity, keyPath `key` (`typeKey::nameKey`)
+const FORM_SCHEMAS_STORE = "form-schemas";
+const ENTITY_DETAILS_STORE = "entity-details";
+const FALLBACK_TYPE = "other";
 
 let dbPromise = null;
 
@@ -45,6 +54,13 @@ export function openDb() {
           const store = db.createObjectStore(name, { keyPath: "id", autoIncrement: true });
           store.createIndex("entryId", "entryId", { unique: false });
         }
+      }
+      if (!db.objectStoreNames.contains(FORM_SCHEMAS_STORE)) {
+        db.createObjectStore(FORM_SCHEMAS_STORE, { keyPath: "typeKey" });
+      }
+      if (!db.objectStoreNames.contains(ENTITY_DETAILS_STORE)) {
+        const store = db.createObjectStore(ENTITY_DETAILS_STORE, { keyPath: "key" });
+        store.createIndex("typeKey", "typeKey", { unique: false });
       }
     };
 
@@ -303,6 +319,129 @@ export async function getAllExtractions() {
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
+}
+
+/**
+ * Normalizes an entity type into a storage key. Missing or blank types fall
+ * back to "other", matching how the entity tree groups untyped entities.
+ * @param {string|null|undefined} type
+ * @returns {string}
+ */
+export function normalizeTypeKey(type) {
+  return normalizeKey(type) || FALLBACK_TYPE;
+}
+
+function detailsKey(typeKey, nameKey) {
+  return `${typeKey}::${nameKey}`;
+}
+
+// Runs a single request against one store and resolves once the transaction
+// has committed (writes) or the result is available (reads).
+async function runStoreRequest(storeName, mode, makeRequest) {
+  const db = await openDb();
+
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, mode);
+    const request = makeRequest(tx.objectStore(storeName));
+
+    tx.oncomplete = () => resolve(request.result);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+/**
+ * Reads the saved form schema for an entity type.
+ * @param {string} type Entity type (normalized internally).
+ * @returns {Promise<object|null>} The stored record ({typeKey, type, schema,
+ *   createdAt, updatedAt}) or null if none has been saved.
+ */
+export async function getFormSchema(type) {
+  const record = await runStoreRequest(FORM_SCHEMAS_STORE, "readonly", (store) =>
+    store.get(normalizeTypeKey(type))
+  );
+  return record ?? null;
+}
+
+/**
+ * Saves the form schema for an entity type, replacing any existing one.
+ * @param {string} type Entity type (normalized internally).
+ * @param {object} schema The validated schema object.
+ * @returns {Promise<object>} The stored record.
+ */
+export async function saveFormSchema(type, schema) {
+  const typeKey = normalizeTypeKey(type);
+  const existing = await getFormSchema(typeKey);
+  const now = Date.now();
+  const record = {
+    typeKey,
+    type: typeof type === "string" && type.trim() ? type.trim() : typeKey,
+    schema,
+    createdAt: existing?.createdAt ?? now,
+    updatedAt: now,
+  };
+  await runStoreRequest(FORM_SCHEMAS_STORE, "readwrite", (store) => store.put(record));
+  return record;
+}
+
+/**
+ * Reads every saved form schema.
+ * @returns {Promise<Array<object>>} Stored schema records.
+ */
+export async function getAllFormSchemas() {
+  return runStoreRequest(FORM_SCHEMAS_STORE, "readonly", (store) => store.getAll());
+}
+
+/**
+ * Reads the captured details for an entity.
+ * @param {string} type Entity type (normalized internally).
+ * @param {string} name Entity name (normalized internally).
+ * @returns {Promise<object|null>} The stored record ({key, typeKey, nameKey,
+ *   name, values, createdAt, updatedAt}) or null if nothing has been saved.
+ */
+export async function getEntityDetails(type, name) {
+  const key = detailsKey(normalizeTypeKey(type), normalizeKey(name));
+  const record = await runStoreRequest(ENTITY_DETAILS_STORE, "readonly", (store) =>
+    store.get(key)
+  );
+  return record ?? null;
+}
+
+/**
+ * Saves captured details for an entity, replacing any existing record.
+ * @param {string} type Entity type (normalized internally).
+ * @param {string} name Entity name (normalized internally).
+ * @param {object} values Captured values keyed by schema field key.
+ * @returns {Promise<object>} The stored record.
+ */
+export async function saveEntityDetails(type, name, values) {
+  const typeKey = normalizeTypeKey(type);
+  const nameKey = normalizeKey(name);
+  if (!nameKey) {
+    throw new Error("An entity name is required to save details.");
+  }
+  const key = detailsKey(typeKey, nameKey);
+  const existing = await getEntityDetails(typeKey, nameKey);
+  const now = Date.now();
+  const record = {
+    key,
+    typeKey,
+    nameKey,
+    name: typeof name === "string" ? name.trim() : nameKey,
+    values: values ?? {},
+    createdAt: existing?.createdAt ?? now,
+    updatedAt: now,
+  };
+  await runStoreRequest(ENTITY_DETAILS_STORE, "readwrite", (store) => store.put(record));
+  return record;
+}
+
+/**
+ * Reads every captured entity details record.
+ * @returns {Promise<Array<object>>} Stored details records.
+ */
+export async function getAllEntityDetails() {
+  return runStoreRequest(ENTITY_DETAILS_STORE, "readonly", (store) => store.getAll());
 }
 
 /**
