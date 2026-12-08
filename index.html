@@ -9,6 +9,13 @@
 <body>
   <main id="app">
     <h1>Context-Prompter</h1>
+    <nav class="navbar" aria-label="Main">
+      <div class="navbar-tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-entities" class="navbar-tab" data-tab="entities" aria-controls="panel-entities" aria-selected="true" tabindex="0">Entities &amp; Entries</button>
+        <button type="button" role="tab" id="tab-entity-types" class="navbar-tab" data-tab="entity-types" aria-controls="panel-entity-types" aria-selected="false" tabindex="-1">Entity Types</button>
+      </div>
+    </nav>
+    <div id="panel-entities" class="tab-panel" role="tabpanel" aria-labelledby="tab-entities">
     <div class="split-view">
       <aside class="split-pane split-pane-tree" aria-labelledby="entity-tree-heading">
         <h2 id="entity-tree-heading" class="split-pane-title">Entities</h2>
@@ -20,6 +27,10 @@
         <div id="entry-form-container" hidden></div>
         <section id="entry-list" aria-live="polite"></section>
       </div>
+    </div>
+    </div>
+    <div id="panel-entity-types" class="tab-panel" role="tabpanel" aria-labelledby="tab-entity-types" tabindex="0" hidden>
+      <div id="entity-types"></div>
     </div>
   </main>
 

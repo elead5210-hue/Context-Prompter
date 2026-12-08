@@ -4,6 +4,7 @@
 import { renderEntryList } from "./entry-list.js";
 import { initEntryForm } from "./entry-form.js";
 import { renderEntityTree } from "./entity-tree.js";
+import { initTabs } from "./tabs.js";
 
 function init() {
   const app = document.getElementById("app");
@@ -14,6 +15,7 @@ function init() {
 
   console.log("Context-Prompter loaded.");
 
+  initTabs();
   renderEntryList();
   renderEntityTree();
   initEntryForm();
