@@ -1,4 +1,3 @@
-// FILE: js/main.js
 // Entry point for Context-Prompter.
 // Loaded directly by index.html via <script type="module">; no bundler or transpiler required.
 

@@ -1,4 +1,3 @@
-// FILE: js/db.js
 // IndexedDB helper for Context-Prompter.
 // Plain ES module; no bundler or transpiler required.
 

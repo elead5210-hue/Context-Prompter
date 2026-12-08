@@ -1,4 +1,3 @@
-// FILE: js/entry-list.js
 // Renders the list of entries stored in IndexedDB into the page.
 // Plain ES module; no bundler or transpiler required.
 

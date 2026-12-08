@@ -1,4 +1,3 @@
-// FILE: js/entry-form.js
 // Wires the "Add entry" button to show and hide the entry form.
 // Plain ES module; no bundler or transpiler required.
 
