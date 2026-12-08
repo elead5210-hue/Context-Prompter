@@ -302,6 +302,87 @@ li {
   background: var(--bg);
 }
 
+.schema-import-dialog {
+  width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.schema-import-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.schema-import-dialog-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.schema-import-dialog-help {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.schema-import-dialog-type {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--border);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.schema-import-dialog-text {
+  display: block;
+  width: 100%;
+  max-height: 50vh;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.schema-import-dialog-error,
+.schema-import-dialog-success {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.schema-import-dialog-error {
+  color: #b42318;
+}
+
+.schema-import-dialog-success {
+  color: #1a7f37;
+}
+
+.schema-import-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.schema-import-dialog-save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.schema-import-dialog-close {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.schema-import-dialog-close:hover {
+  background: var(--bg);
+}
+
 .navbar {
   margin: 0 0 1.5rem;
   border-bottom: 1px solid var(--border);

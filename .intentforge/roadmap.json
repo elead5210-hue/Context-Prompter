@@ -114,13 +114,13 @@
       "feature_id": null,
       "title": "Validate and import form schema responses",
       "summary": "Add a schema validator and an import dialog, with styles, where the user pastes the AI's JSON for a type. Check that it matches the defined shape, the type and the supported input types, with unique field keys, then save it and dispatch a \"schema-saved\" event.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:08:21.798Z",
-      "updated_at": "2026-12-08T21:08:21.798Z"
+      "updated_at": "2026-12-08T21:14:10.599Z"
     },
     {
       "roadmap_node_id": "rmn_bb4241da471ce623fe7821bd",
@@ -269,7 +269,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "js/schema-prompt-builder.js",
@@ -280,7 +280,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:13:34.004Z",
-      "updated_at": "2026-12-08T21:13:34.004Z"
+      "updated_at": "2026-12-08T21:13:55.229Z"
+    },
+    {
+      "roadmap_node_id": "rmn_e0da1d34e81b0d3f3ad13248",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_bed16677b536140564d9e3af",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "js/schema-validator.js",
+      "summary": "New validator that parses the pasted AI JSON and checks it against the form schema shape: the type matches the requested type, fields is a non-empty array, input types are supported, field keys are unique, and choice fields have options",
+      "detail": "{\"action\":\"create\",\"description\":\"New validator that parses the pasted AI JSON and checks it against the form schema shape: the type matches the requested type, fields is a non-empty array, input types are supported, field keys are unique, and choice fields have options\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:14:10.534Z",
+      "updated_at": "2026-12-08T21:14:10.534Z"
     },
     {
       "roadmap_node_id": "rmn_bc97c66753e172c9809090a7",
@@ -323,6 +343,26 @@
       "updated_at": "2026-12-08T21:12:50.629Z"
     },
     {
+      "roadmap_node_id": "rmn_8938e1b3efd7e296b9e5a647",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_bed16677b536140564d9e3af",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 1,
+      "feature_id": null,
+      "title": "js/schema-import-dialog.js",
+      "summary": "New dialog where the user pastes the AI's JSON for an entity type, which is validated, saved with saveFormSchema, and announced with a \"schema-saved\" event",
+      "detail": "{\"action\":\"create\",\"description\":\"New dialog where the user pastes the AI's JSON for an entity type, which is validated, saved with saveFormSchema, and announced with a \\\"schema-saved\\\" event\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:14:10.548Z",
+      "updated_at": "2026-12-08T21:14:10.548Z"
+    },
+    {
       "roadmap_node_id": "rmn_d28bc0aa51c223ee793241da",
       "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
       "parent_roadmap_node_id": "rmn_1f24925be5bf253228a8931e",
@@ -341,6 +381,26 @@
       "notes": null,
       "created_at": "2026-12-08T21:12:13.818Z",
       "updated_at": "2026-12-08T21:13:07.472Z"
+    },
+    {
+      "roadmap_node_id": "rmn_b5dc3269a862da3dbd13ac80",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_bed16677b536140564d9e3af",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 2,
+      "feature_id": null,
+      "title": "css/styles.css",
+      "summary": "Add styles for the schema import dialog",
+      "detail": "{\"action\":\"modify\",\"description\":\"Add styles for the schema import dialog\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:14:10.586Z",
+      "updated_at": "2026-12-08T21:14:10.586Z"
     },
     {
       "roadmap_node_id": "rmn_195938c3994bd58cc63e5eb7",
