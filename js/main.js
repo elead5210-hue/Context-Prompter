@@ -5,6 +5,7 @@ import { renderEntryList } from "./entry-list.js";
 import { initEntryForm } from "./entry-form.js";
 import { renderEntityTree } from "./entity-tree.js";
 import { initTabs } from "./tabs.js";
+import { renderEntityTypes } from "./entity-types.js";
 
 function init() {
   const app = document.getElementById("app");
@@ -18,6 +19,7 @@ function init() {
   initTabs();
   renderEntryList();
   renderEntityTree();
+  renderEntityTypes();
   initEntryForm();
 
   // Re-render the list from IndexedDB whenever the form saves a new entry.
@@ -28,6 +30,12 @@ function init() {
   // Refresh the tree whenever an AI response is imported.
   document.addEventListener("extraction-saved", () => {
     renderEntityTree();
+    renderEntityTypes();
+  });
+
+  // Refresh the Entity Types panel whenever a form schema is imported.
+  document.addEventListener("schema-saved", () => {
+    renderEntityTypes();
   });
 }
 
