@@ -4,6 +4,7 @@
 import { getAllEntries } from "./db.js";
 import { buildPrompt } from "./prompt-builder.js";
 import { showPromptDialog } from "./prompt-dialog.js";
+import { showImportDialog } from "./import-dialog.js";
 
 const LIST_ID = "entry-list";
 
@@ -58,6 +59,17 @@ function createList(entries) {
       showPromptDialog(buildPrompt(entry));
     });
     actions.appendChild(promptButton);
+
+    const importButton = document.createElement("button");
+    importButton.type = "button";
+    importButton.className = "entry-import-button";
+    importButton.textContent = "Import";
+    importButton.title = "Import the AI's JSON response for this entry";
+    importButton.setAttribute("aria-label", "Import AI response for this entry");
+    importButton.addEventListener("click", () => {
+      showImportDialog(entry);
+    });
+    actions.appendChild(importButton);
 
     // Scrollable text body, kept separate so the actions stay fixed.
     const body = document.createElement("div");

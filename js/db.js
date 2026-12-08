@@ -104,7 +104,8 @@ function normalizeKey(value) {
 }
 
 /**
- * Saves an AI extraction result for an entry in a single transaction.
+ * Saves an AI extraction result for an entry in a single transaction,
+ * replacing anything previously extracted from that entry.
  * Expected result shape (items reference each other by name):
  *   {
  *     entities: [{ name, type? }],
@@ -133,6 +134,19 @@ export async function saveExtraction(entryId, result) {
       request.onerror = () => reject(request.error);
     });
 
+  const removeExisting = (storeName) =>
+    new Promise((resolve, reject) => {
+      const store = tx.objectStore(storeName);
+      const request = store.index("entryId").getAllKeys(entryId);
+      request.onsuccess = () => {
+        for (const key of request.result) {
+          store.delete(key);
+        }
+        resolve();
+      };
+      request.onerror = () => reject(request.error);
+    });
+
   const entities = Array.isArray(result?.entities) ? result.entities : [];
   const subjects = Array.isArray(result?.subjects) ? result.subjects : [];
   const objects = Array.isArray(result?.objects) ? result.objects : [];
@@ -140,6 +154,11 @@ export async function saveExtraction(entryId, result) {
   const createdAt = Date.now();
 
   try {
+    // Clear earlier results first; an abort below restores them.
+    for (const storeName of EXTRACTED_STORES) {
+      await removeExisting(storeName);
+    }
+
     const entityIds = new Map();
     for (const item of entities) {
       const id = await add(ENTITIES_STORE, {
