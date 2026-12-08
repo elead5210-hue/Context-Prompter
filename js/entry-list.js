@@ -2,6 +2,8 @@
 // Plain ES module; no bundler or transpiler required.
 
 import { getAllEntries } from "./db.js";
+import { buildPrompt } from "./prompt-builder.js";
+import { showPromptDialog } from "./prompt-dialog.js";
 
 const LIST_ID = "entry-list";
 
@@ -45,6 +47,17 @@ function createList(entries) {
     // Fixed top-right actions area; later goals add buttons here.
     const actions = document.createElement("div");
     actions.className = "entry-list-item-actions";
+
+    const promptButton = document.createElement("button");
+    promptButton.type = "button";
+    promptButton.className = "entry-prompt-button";
+    promptButton.textContent = "Prompt";
+    promptButton.title = "Generate an AI prompt to extract entities from this entry";
+    promptButton.setAttribute("aria-label", "Generate AI prompt for this entry");
+    promptButton.addEventListener("click", () => {
+      showPromptDialog(buildPrompt(entry));
+    });
+    actions.appendChild(promptButton);
 
     // Scrollable text body, kept separate so the actions stay fixed.
     const body = document.createElement("div");
