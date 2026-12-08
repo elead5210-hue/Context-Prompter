@@ -94,13 +94,13 @@
       "feature_id": null,
       "title": "Build the form schema prompt",
       "summary": "Add a new prompt builder module that, given an entity type, asks the AI for a basic, generic data capture form for that type as JSON only. Define the response shape, such as the type and a list of fields with key, label, input type, required flag and options for choice fields.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:08:21.789Z",
-      "updated_at": "2026-12-08T21:08:21.789Z"
+      "updated_at": "2026-12-08T21:13:34.021Z"
     },
     {
       "roadmap_node_id": "rmn_bed16677b536140564d9e3af",
@@ -249,7 +249,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "index.html",
@@ -260,7 +260,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:12:13.764Z",
-      "updated_at": "2026-12-08T21:12:13.764Z"
+      "updated_at": "2026-12-08T21:12:32.971Z"
+    },
+    {
+      "roadmap_node_id": "rmn_2c07501471bdd9a60c9a7a2f",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_03c12aa9b884b1ebacbb56e4",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "js/schema-prompt-builder.js",
+      "summary": "New prompt builder module exporting the supported input types, the JSON response shape, and buildSchemaPrompt(type), which asks the AI for a basic, generic data capture form for an entity type as JSON only",
+      "detail": "{\"action\":\"create\",\"description\":\"New prompt builder module exporting the supported input types, the JSON response shape, and buildSchemaPrompt(type), which asks the AI for a basic, generic data capture form for an entity type as JSON only\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:13:34.004Z",
+      "updated_at": "2026-12-08T21:13:34.004Z"
     },
     {
       "roadmap_node_id": "rmn_bc97c66753e172c9809090a7",
@@ -289,7 +309,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 1,
       "feature_id": null,
       "title": "js/tabs.js",
@@ -300,7 +320,7 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:12:13.777Z",
-      "updated_at": "2026-12-08T21:12:13.777Z"
+      "updated_at": "2026-12-08T21:12:50.629Z"
     },
     {
       "roadmap_node_id": "rmn_d28bc0aa51c223ee793241da",
@@ -309,7 +329,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 2,
       "feature_id": null,
       "title": "css/styles.css",
@@ -320,7 +340,7 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:12:13.818Z",
-      "updated_at": "2026-12-08T21:12:13.818Z"
+      "updated_at": "2026-12-08T21:13:07.472Z"
     },
     {
       "roadmap_node_id": "rmn_195938c3994bd58cc63e5eb7",
@@ -329,7 +349,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 3,
       "feature_id": null,
       "title": "js/main.js",
@@ -340,7 +360,7 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:12:13.830Z",
-      "updated_at": "2026-12-08T21:12:13.830Z"
+      "updated_at": "2026-12-08T21:13:21.371Z"
     }
   ]
 }

@@ -1,0 +1,1 @@
+{"tasks":[{"path":"js/schema-prompt-builder.js","action":"create","description":"New prompt builder module exporting the supported input types, the JSON response shape, and buildSchemaPrompt(type), which asks the AI for a basic, generic data capture form for an entity type as JSON only","needsFileContent":true,"needsMetadata":false,"confident":true}]}
