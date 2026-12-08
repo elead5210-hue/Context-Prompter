@@ -54,13 +54,13 @@
       "feature_id": null,
       "title": "Entity extraction IndexedDB schema",
       "summary": "Bump the IndexedDB version and add new object stores for extracted items (entities, subjects, objects, and actions/events/verbs) with associations back to the source entry and to each other. Add db helpers to save an extraction result and to read entities with their entry associations.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:01:21.038Z",
-      "updated_at": "2026-12-08T17:01:21.038Z"
+      "updated_at": "2026-12-08T17:09:16.546Z"
     },
     {
       "roadmap_node_id": "rmn_22686f8e629fcd172a942fa8",
@@ -129,7 +129,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "js/entry-list.js",
@@ -140,7 +140,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:08:20.534Z",
-      "updated_at": "2026-12-08T17:08:20.534Z"
+      "updated_at": "2026-12-08T17:08:35.181Z"
+    },
+    {
+      "roadmap_node_id": "rmn_bf09c68f7e04b76e85ee8d23",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_09403b65b27c86bae5cc3c6b",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "js/db.js",
+      "summary": "Bump DB_VERSION to 2, add object stores for extracted items (entities, subjects, objects, actions) with entryId indexes and association fields linking items to each other, and add helpers to save an extraction result for an entry and to read entities with their entry associations",
+      "detail": "{\"action\":\"modify\",\"description\":\"Bump DB_VERSION to 2, add object stores for extracted items (entities, subjects, objects, actions) with entryId indexes and association fields linking items to each other, and add helpers to save an extraction result for an entry and to read entities with their entry associations\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T17:09:16.540Z",
+      "updated_at": "2026-12-08T17:09:16.540Z"
     },
     {
       "roadmap_node_id": "rmn_a679a61541a8f73a9530e851",
@@ -149,7 +169,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 1,
       "feature_id": null,
       "title": "css/styles.css",
@@ -160,7 +180,7 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:08:20.579Z",
-      "updated_at": "2026-12-08T17:08:20.579Z"
+      "updated_at": "2026-12-08T17:09:03.315Z"
     }
   ]
 }
