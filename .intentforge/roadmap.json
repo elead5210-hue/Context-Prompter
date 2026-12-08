@@ -194,13 +194,13 @@
       "feature_id": null,
       "title": "Open the form from the tree",
       "summary": "In js/entity-tree.js, let the user click an entity in state 2 or 3 to open its details form, while the expand control still shows its actions and sources and unprocessed entities behave as before. Wire js/main.js to refresh the flags on \"entity-details-saved\".",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:08:21.830Z",
-      "updated_at": "2026-12-08T21:08:21.830Z"
+      "updated_at": "2026-12-08T21:19:49.279Z"
     },
     {
       "roadmap_node_id": "rmn_5076dc56b6f25c2bfcc04e6b",
@@ -349,7 +349,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "js/entity-details-dialog.js",
@@ -360,7 +360,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:18:21.360Z",
-      "updated_at": "2026-12-08T21:18:21.360Z"
+      "updated_at": "2026-12-08T21:19:07.107Z"
+    },
+    {
+      "roadmap_node_id": "rmn_d9dea8bcd8985070e00c7955",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_f975812dbb1ff5cb746a7881",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "js/entity-tree.js",
+      "summary": "Make the entity name in states 2 and 3 a button that opens the details form via showEntityDetailsDialog (the summary marker still expands actions and sources), leaving unprocessed entities as plain labels",
+      "detail": "{\"action\":\"modify\",\"description\":\"Make the entity name in states 2 and 3 a button that opens the details form via showEntityDetailsDialog (the summary marker still expands actions and sources), leaving unprocessed entities as plain labels\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:19:49.207Z",
+      "updated_at": "2026-12-08T21:19:49.207Z"
     },
     {
       "roadmap_node_id": "rmn_bc97c66753e172c9809090a7",
@@ -469,7 +489,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 1,
       "feature_id": null,
       "title": "css/styles.css",
@@ -480,7 +500,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T21:18:21.369Z",
-      "updated_at": "2026-12-08T21:18:21.369Z"
+      "updated_at": "2026-12-08T21:19:28.185Z"
+    },
+    {
+      "roadmap_node_id": "rmn_2b81f534381e85bee086f01b",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_f975812dbb1ff5cb746a7881",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 1,
+      "feature_id": null,
+      "title": "css/styles.css",
+      "summary": "Add styles so the clickable entity name button looks like a link inside the tree label and does not pick up the global button styling",
+      "detail": "{\"action\":\"modify\",\"description\":\"Add styles so the clickable entity name button looks like a link inside the tree label and does not pick up the global button styling\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:19:49.220Z",
+      "updated_at": "2026-12-08T21:19:49.220Z"
     },
     {
       "roadmap_node_id": "rmn_d28bc0aa51c223ee793241da",
@@ -561,6 +601,26 @@
       "notes": null,
       "created_at": "2026-12-08T21:16:59.958Z",
       "updated_at": "2026-12-08T21:17:58.402Z"
+    },
+    {
+      "roadmap_node_id": "rmn_87f12835bf5d56e311a9ae5e",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_f975812dbb1ff5cb746a7881",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 2,
+      "feature_id": null,
+      "title": "js/main.js",
+      "summary": "Refresh the entity tree on entity-details-saved so state flags update",
+      "detail": "{\"action\":\"modify\",\"description\":\"Refresh the entity tree on entity-details-saved so state flags update\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T21:19:49.266Z",
+      "updated_at": "2026-12-08T21:19:49.266Z"
     },
     {
       "roadmap_node_id": "rmn_195938c3994bd58cc63e5eb7",

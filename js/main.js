@@ -39,6 +39,11 @@ function init() {
     renderEntityTree();
     renderEntityTypes();
   });
+
+  // Refresh the tree's state flags whenever entity details are saved.
+  document.addEventListener("entity-details-saved", () => {
+    renderEntityTree();
+  });
 }
 
 if (document.readyState === "loading") {

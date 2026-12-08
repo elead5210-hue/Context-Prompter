@@ -11,12 +11,14 @@ import {
 import { buildEntityModel } from "./entity-model.js";
 import {
   ENTITY_STATE_LABELS,
+  STATE_UNPROCESSED,
   entityDetailsKey,
   getEntityState,
   indexDetails,
   indexSchemas,
 } from "./entity-state.js";
 import { normalizeTypeKey } from "./db.js";
+import { showEntityDetailsDialog } from "./entity-details-dialog.js";
 
 const TREE_ID = "entity-tree";
 const HIGHLIGHT_CLASS = "entry-list-item-highlight";
@@ -128,7 +130,23 @@ function createEntityNode(node, entriesById, openState, states) {
       `entity-state entity-state-${state}`,
       ENTITY_STATE_LABELS[state]
     );
-    branch.querySelector("summary").append(" ", flag);
+    const summary = branch.querySelector("summary");
+
+    // Entities with a form open it from their name. A button inside a
+    // summary does not toggle the branch, so the expand control still shows
+    // the actions and sources. Unprocessed entities keep the plain label.
+    if (state !== STATE_UNPROCESSED) {
+      const open = createElement("button", "entity-tree-open", node.name);
+      open.type = "button";
+      open.title = "Open details form";
+      open.setAttribute("aria-label", `Open details form for ${node.name}`);
+      open.addEventListener("click", () =>
+        showEntityDetailsDialog({ type: node.type, name: node.name })
+      );
+      summary.replaceChildren(open);
+    }
+
+    summary.append(" ", flag);
   }
 
   if (node.actions.size) {

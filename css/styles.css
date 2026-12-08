@@ -624,6 +624,29 @@ textarea.entity-details-dialog-input {
   background: var(--bg);
 }
 
+.entity-tree-open {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.entity-tree-open:hover {
+  background: none;
+  color: var(--accent-hover);
+}
+
+.entity-tree-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .navbar {
   margin: 0 0 1.5rem;
   border-bottom: 1px solid var(--border);
