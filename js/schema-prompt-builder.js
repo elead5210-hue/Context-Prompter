@@ -1,4 +1,3 @@
-// FILE: js/schema-prompt-builder.js
 // Builds the AI prompt used to generate a basic data capture form for an
 // entity type. Plain ES module; no bundler or transpiler required.
 //

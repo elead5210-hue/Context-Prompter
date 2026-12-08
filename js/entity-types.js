@@ -1,4 +1,3 @@
-// FILE: js/entity-types.js
 // Renders the Entity Types panel: each top-level entity type with its entity
 // count, whether a form schema exists, and buttons to generate the schema
 // prompt and import the AI's response.

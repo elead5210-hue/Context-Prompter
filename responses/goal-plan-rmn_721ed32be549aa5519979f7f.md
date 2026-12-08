@@ -1,1 +1,0 @@
-{"tasks":[{"path":"js/db.js","action":"modify","description":"Bump DB_VERSION from 2 to 3, add form-schemas and entity-details stores keyed by normalized type and entity name, and export helpers to get, save and list schemas and to get and save entity details","needsFileContent":true,"needsMetadata":false,"confident":true}]}

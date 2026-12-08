@@ -1,4 +1,3 @@
-// FILE: js/entity-details-dialog.js
 // A dialog for capturing details about one entity. The form is built from the
 // saved form schema for the entity's type, pre-filled with any saved values.
 // Plain ES module; no bundler or transpiler required.

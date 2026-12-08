@@ -1,4 +1,3 @@
-// FILE: js/entity-state.js
 // Shared entity state helper. An entity is in one of three states, based on
 // whether its type has a saved form schema and whether the saved details
 // complete that form:

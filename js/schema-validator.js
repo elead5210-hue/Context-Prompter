@@ -1,4 +1,3 @@
-// FILE: js/schema-validator.js
 // Parses and validates the AI's form schema JSON before it is saved.
 // Plain ES module; no bundler or transpiler required.
 //

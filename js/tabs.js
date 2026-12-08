@@ -1,4 +1,3 @@
-// FILE: js/tabs.js
 // Accessible tab switching for the main navbar.
 // Tabs are buttons with role="tab" and a data-tab name; each controls the
 // role="tabpanel" element named by its aria-controls attribute.

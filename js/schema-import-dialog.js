@@ -1,4 +1,3 @@
-// FILE: js/schema-import-dialog.js
 // Lets the user paste the AI's form schema JSON for an entity type and save it.
 // Plain ES module; no bundler or transpiler required.
 

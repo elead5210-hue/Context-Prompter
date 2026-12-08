@@ -1,4 +1,3 @@
-// FILE: js/entity-model.js
 // Shared entity grouping model: merges extracted entities by name, attaches
 // their actions and groups them by type. Used by the entity tree and the
 // Entity Types tab so both agree on names, types and the "other" fallback.
