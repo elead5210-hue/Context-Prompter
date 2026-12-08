@@ -3,12 +3,12 @@
 // Plain ES module; no bundler or transpiler required.
 
 import { getAllExtractions, getAllEntries } from "./db.js";
+import { buildEntityModel } from "./entity-model.js";
 
 const TREE_ID = "entity-tree";
 const HIGHLIGHT_CLASS = "entry-list-item-highlight";
 const HIGHLIGHT_MS = 2000;
 const PREVIEW_LENGTH = 80;
-const DEFAULT_TYPE = "other";
 
 let highlightTimer = null;
 // Only the latest render may update the page.
@@ -23,10 +23,6 @@ function createElement(tag, className, text) {
     element.textContent = text;
   }
   return element;
-}
-
-function toKey(value) {
-  return String(value ?? "").trim().toLowerCase();
 }
 
 /**
@@ -109,60 +105,6 @@ function createActionList(actions, entriesById) {
   return ul;
 }
 
-/**
- * Merges entities with the same name and attaches their actions.
- * @returns {{ groups: Map<string, Array<object>>, unlinked: Array<object> }}
- *   Entities grouped by type, and actions that belong to no entity.
- */
-function buildModel({ entities, subjects, objects, actions }) {
-  const merged = new Map();
-  const nodesByEntityId = new Map();
-
-  for (const entity of entities) {
-    const key = toKey(entity.name);
-    let node = merged.get(key);
-    if (!node) {
-      node = { key, name: entity.name, type: "", entryIds: new Set(), actions: new Set() };
-      merged.set(key, node);
-    }
-    // The first non-empty type seen for a name wins.
-    node.type = node.type || toKey(entity.type);
-    node.entryIds.add(entity.entryId);
-    nodesByEntityId.set(entity.id, node);
-  }
-
-  const subjectsById = new Map(subjects.map((item) => [item.id, item]));
-  const objectsById = new Map(objects.map((item) => [item.id, item]));
-  const unlinked = [];
-
-  for (const action of actions) {
-    const subject = subjectsById.get(action.subjectId);
-    const object = objectsById.get(action.objectId);
-    const view = { ...action, subjectName: subject?.name, objectName: object?.name };
-    const nodes = [subject, object]
-      .map((item) => nodesByEntityId.get(item?.entityId))
-      .filter(Boolean);
-
-    // A Set keeps an action from being listed twice on one entity.
-    nodes.forEach((node) => node.actions.add(view));
-    if (!nodes.length) {
-      unlinked.push(view);
-    }
-  }
-
-  const groups = new Map();
-  const sorted = [...merged.values()].sort((a, b) => a.name.localeCompare(b.name));
-  for (const node of sorted) {
-    const type = node.type || DEFAULT_TYPE;
-    if (!groups.has(type)) {
-      groups.set(type, []);
-    }
-    groups.get(type).push(node);
-  }
-
-  return { groups, unlinked };
-}
-
 function createEntityNode(node, entriesById, openState) {
   const branch = createBranch(`entity:${node.key}`, node.name, openState, false);
 
@@ -241,7 +183,7 @@ export async function renderEntityTree(container = document.getElementById(TREE_
     return;
   }
 
-  const model = buildModel(extraction);
+  const model = buildEntityModel(extraction);
   if (!model.groups.size && !model.unlinked.length) {
     container.replaceChildren(
       createElement(
