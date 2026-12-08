@@ -278,6 +278,34 @@ export async function getExtractionForEntry(entryId) {
 }
 
 /**
+ * Reads everything extracted from all entries in one transaction.
+ * @returns {Promise<{entities: Array<object>, subjects: Array<object>, objects: Array<object>, actions: Array<object>}>}
+ */
+export async function getAllExtractions() {
+  const db = await openDb();
+
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(EXTRACTED_STORES, "readonly");
+    const requests = {
+      entities: tx.objectStore(ENTITIES_STORE).getAll(),
+      subjects: tx.objectStore(SUBJECTS_STORE).getAll(),
+      objects: tx.objectStore(OBJECTS_STORE).getAll(),
+      actions: tx.objectStore(ACTIONS_STORE).getAll(),
+    };
+
+    tx.oncomplete = () =>
+      resolve({
+        entities: requests.entities.result,
+        subjects: requests.subjects.result,
+        objects: requests.objects.result,
+        actions: requests.actions.result,
+      });
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+/**
  * Reads every entry from the entries object store.
  * @returns {Promise<Array<object>>} Entries ordered by ascending id.
  */

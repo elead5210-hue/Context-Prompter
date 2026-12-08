@@ -114,13 +114,13 @@
       "feature_id": null,
       "title": "Split view with entity tree and raw entries",
       "summary": "Change the page layout into two panes, with the raw entries list on the right and a hierarchical tree view of the extracted entities on the left. Render the tree from the new stores, linking back to source entries, and refresh it when new extractions are saved.",
-      "detail": null,
+      "detail": "{\"planState\":\"tasks_created\"}",
       "linked_element_ids": [],
       "finalized": false,
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:01:21.074Z",
-      "updated_at": "2026-12-08T17:01:21.074Z"
+      "updated_at": "2026-12-08T17:24:39.803Z"
     },
     {
       "roadmap_node_id": "rmn_10972118d4cac4a77490eb99",
@@ -189,7 +189,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 0,
       "feature_id": null,
       "title": "js/db.js",
@@ -200,7 +200,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:22:55.463Z",
-      "updated_at": "2026-12-08T17:22:55.463Z"
+      "updated_at": "2026-12-08T17:23:10.394Z"
+    },
+    {
+      "roadmap_node_id": "rmn_e24b0987ce62183ba2e6e913",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_6a8135fa4c2ec3ec68557533",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 0,
+      "feature_id": null,
+      "title": "js/db.js",
+      "summary": "Add a getAllExtractions helper that reads all entities, subjects, objects and actions in one read-only transaction",
+      "detail": "{\"action\":\"modify\",\"description\":\"Add a getAllExtractions helper that reads all entities, subjects, objects and actions in one read-only transaction\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T17:24:39.731Z",
+      "updated_at": "2026-12-08T17:24:39.731Z"
     },
     {
       "roadmap_node_id": "rmn_a679a61541a8f73a9530e851",
@@ -249,7 +269,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 1,
       "feature_id": null,
       "title": "js/extraction-validator.js",
@@ -260,7 +280,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:22:55.471Z",
-      "updated_at": "2026-12-08T17:22:55.471Z"
+      "updated_at": "2026-12-08T17:23:31.463Z"
+    },
+    {
+      "roadmap_node_id": "rmn_9d3ab008df7a3127ee797a21",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_6a8135fa4c2ec3ec68557533",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 1,
+      "feature_id": null,
+      "title": "js/entity-tree.js",
+      "summary": "Add a module that renders a collapsible tree (type, entity merged by name, related actions, source entry links) with empty and error states, where a link scrolls to, focuses and highlights its entry card",
+      "detail": "{\"action\":\"create\",\"description\":\"Add a module that renders a collapsible tree (type, entity merged by name, related actions, source entry links) with empty and error states, where a link scrolls to, focuses and highlights its entry card\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T17:24:39.740Z",
+      "updated_at": "2026-12-08T17:24:39.740Z"
     },
     {
       "roadmap_node_id": "rmn_620c957b325aec0ff4874a38",
@@ -289,7 +329,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 2,
       "feature_id": null,
       "title": "js/import-dialog.js",
@@ -300,7 +340,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:22:55.503Z",
-      "updated_at": "2026-12-08T17:22:55.503Z"
+      "updated_at": "2026-12-08T17:23:56.497Z"
+    },
+    {
+      "roadmap_node_id": "rmn_15883cce194b2ad14edf7218",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_6a8135fa4c2ec3ec68557533",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 2,
+      "feature_id": null,
+      "title": "index.html",
+      "summary": "Split the page into two panes, with an entity tree container on the left and the add button, entry form and entry list on the right",
+      "detail": "{\"action\":\"modify\",\"description\":\"Split the page into two panes, with an entity tree container on the left and the add button, entry form and entry list on the right\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T17:24:39.773Z",
+      "updated_at": "2026-12-08T17:24:39.773Z"
     },
     {
       "roadmap_node_id": "rmn_f22d740cd8779485a3f70683",
@@ -329,7 +389,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 3,
       "feature_id": null,
       "title": "js/entry-list.js",
@@ -340,7 +400,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:22:55.512Z",
-      "updated_at": "2026-12-08T17:22:55.512Z"
+      "updated_at": "2026-12-08T17:24:08.122Z"
+    },
+    {
+      "roadmap_node_id": "rmn_fbb4cb8ed8172cb1d497cf85",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_6a8135fa4c2ec3ec68557533",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 3,
+      "feature_id": null,
+      "title": "js/main.js",
+      "summary": "Render the entity tree on load and re-render it on the \"extraction-saved\" event",
+      "detail": "{\"action\":\"modify\",\"description\":\"Render the entity tree on load and re-render it on the \\\"extraction-saved\\\" event\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T17:24:39.783Z",
+      "updated_at": "2026-12-08T17:24:39.783Z"
     },
     {
       "roadmap_node_id": "rmn_a03fbeacf24346e254f7ca2e",
@@ -349,7 +429,7 @@
       "type": "task",
       "depth": 2,
       "locked": false,
-      "status": "in_progress",
+      "status": "done",
       "order": 4,
       "feature_id": null,
       "title": "css/styles.css",
@@ -360,7 +440,27 @@
       "blocked_by": [],
       "notes": null,
       "created_at": "2026-12-08T17:22:55.521Z",
-      "updated_at": "2026-12-08T17:22:55.521Z"
+      "updated_at": "2026-12-08T17:24:25.238Z"
+    },
+    {
+      "roadmap_node_id": "rmn_7445d9dd2fd62b9506a70a4e",
+      "project_id": "1c7129c2-86b0-4b63-90eb-9cdc1753cb07",
+      "parent_roadmap_node_id": "rmn_6a8135fa4c2ec3ec68557533",
+      "type": "task",
+      "depth": 2,
+      "locked": false,
+      "status": "in_progress",
+      "order": 4,
+      "feature_id": null,
+      "title": "css/styles.css",
+      "summary": "Widen the app, add a responsive two-pane layout, style the tree and highlighted entry card, and keep the global ul and li styles from affecting the tree",
+      "detail": "{\"action\":\"modify\",\"description\":\"Widen the app, add a responsive two-pane layout, style the tree and highlighted entry card, and keep the global ul and li styles from affecting the tree\",\"needsFileContent\":true,\"needsMetadata\":false,\"confident\":true,\"fileStatus\":\"pending\",\"fileChangeMode\":null,\"metadataStatus\":\"not_needed\",\"metadata\":null}",
+      "linked_element_ids": [],
+      "finalized": false,
+      "blocked_by": [],
+      "notes": null,
+      "created_at": "2026-12-08T17:24:39.792Z",
+      "updated_at": "2026-12-08T17:24:39.792Z"
     }
   ]
 }

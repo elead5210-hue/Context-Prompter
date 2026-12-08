@@ -3,6 +3,7 @@
 
 import { renderEntryList } from "./entry-list.js";
 import { initEntryForm } from "./entry-form.js";
+import { renderEntityTree } from "./entity-tree.js";
 
 function init() {
   const app = document.getElementById("app");
@@ -14,11 +15,17 @@ function init() {
   console.log("Context-Prompter loaded.");
 
   renderEntryList();
+  renderEntityTree();
   initEntryForm();
 
   // Re-render the list from IndexedDB whenever the form saves a new entry.
   document.addEventListener("entry-saved", () => {
     renderEntryList();
+  });
+
+  // Refresh the tree whenever an AI response is imported.
+  document.addEventListener("extraction-saved", () => {
+    renderEntityTree();
   });
 }
 

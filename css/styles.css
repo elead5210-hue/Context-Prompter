@@ -29,7 +29,7 @@ body {
 }
 
 #app {
-  max-width: 720px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem 1rem;
 }
@@ -300,6 +300,122 @@ li {
 
 .import-dialog-close:hover {
   background: var(--bg);
+}
+
+.split-view {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.split-pane {
+  min-width: 0;
+}
+
+.split-pane-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.split-pane-tree {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+/* Stack the panes on narrow screens, keeping the entries first. */
+@media (max-width: 760px) {
+  .split-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split-pane-entries {
+    order: -1;
+  }
+
+  .split-pane-tree {
+    position: static;
+    max-height: none;
+  }
+}
+
+.entity-tree-root,
+.entity-tree-empty,
+.entity-tree-error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.entity-tree-empty {
+  border-style: dashed;
+  color: var(--muted);
+  text-align: center;
+}
+
+.entity-tree-error {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.entity-tree-label {
+  cursor: pointer;
+}
+
+.entity-tree-root > .entity-tree-branch > .entity-tree-label {
+  font-weight: 600;
+}
+
+/* Override the global card-like ul and li styles inside the tree. */
+.entity-tree-list {
+  margin: 0.25rem 0 0.25rem 0.4rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border);
+}
+
+.entity-tree-item {
+  margin: 0 0 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.entity-tree-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.25rem 0 0.5rem 1rem;
+}
+
+.entity-tree-sources-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.entity-tree-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.85rem;
+  text-decoration: underline;
+}
+
+.entity-tree-link:hover {
+  background: none;
+  color: var(--accent-hover);
+}
+
+.entry-list-item-highlight {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
 }
 
 [hidden] {

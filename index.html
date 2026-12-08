@@ -9,9 +9,18 @@
 <body>
   <main id="app">
     <h1>Context-Prompter</h1>
-    <button type="button" id="add-entry-button" aria-expanded="false" aria-controls="entry-form-container">Add entry</button>
-    <div id="entry-form-container" hidden></div>
-    <section id="entry-list" aria-live="polite"></section>
+    <div class="split-view">
+      <aside class="split-pane split-pane-tree" aria-labelledby="entity-tree-heading">
+        <h2 id="entity-tree-heading" class="split-pane-title">Entities</h2>
+        <div id="entity-tree"></div>
+      </aside>
+      <div class="split-pane split-pane-entries">
+        <h2 class="split-pane-title">Entries</h2>
+        <button type="button" id="add-entry-button" aria-expanded="false" aria-controls="entry-form-container">Add entry</button>
+        <div id="entry-form-container" hidden></div>
+        <section id="entry-list" aria-live="polite"></section>
+      </div>
+    </div>
   </main>
 
   <script type="module" src="js/main.js"></script>
