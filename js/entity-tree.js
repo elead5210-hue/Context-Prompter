@@ -2,8 +2,21 @@
 // type -> entity (merged by name) -> related actions and source entries.
 // Plain ES module; no bundler or transpiler required.
 
-import { getAllExtractions, getAllEntries } from "./db.js";
+import {
+  getAllExtractions,
+  getAllEntries,
+  getAllFormSchemas,
+  getAllEntityDetails,
+} from "./db.js";
 import { buildEntityModel } from "./entity-model.js";
+import {
+  ENTITY_STATE_LABELS,
+  entityDetailsKey,
+  getEntityState,
+  indexDetails,
+  indexSchemas,
+} from "./entity-state.js";
+import { normalizeTypeKey } from "./db.js";
 
 const TREE_ID = "entity-tree";
 const HIGHLIGHT_CLASS = "entry-list-item-highlight";
@@ -105,8 +118,18 @@ function createActionList(actions, entriesById) {
   return ul;
 }
 
-function createEntityNode(node, entriesById, openState) {
+function createEntityNode(node, entriesById, openState, states) {
   const branch = createBranch(`entity:${node.key}`, node.name, openState, false);
+
+  const state = states.get(node.key);
+  if (state) {
+    const flag = createElement(
+      "span",
+      `entity-state entity-state-${state}`,
+      ENTITY_STATE_LABELS[state]
+    );
+    branch.querySelector("summary").append(" ", flag);
+  }
 
   if (node.actions.size) {
     branch.appendChild(createActionList(node.actions, entriesById));
@@ -122,7 +145,7 @@ function createEntityNode(node, entriesById, openState) {
   return branch;
 }
 
-function createTree({ groups, unlinked }, entriesById, openState) {
+function createTree({ groups, unlinked }, entriesById, openState, states) {
   const root = createElement("div", "entity-tree-root");
   const types = [...groups.keys()].sort((a, b) => a.localeCompare(b));
 
@@ -134,7 +157,7 @@ function createTree({ groups, unlinked }, entriesById, openState) {
     const ul = createElement("ul", "entity-tree-list");
     for (const node of nodes) {
       const li = createElement("li", "entity-tree-item");
-      li.appendChild(createEntityNode(node, entriesById, openState));
+      li.appendChild(createEntityNode(node, entriesById, openState, states));
       ul.appendChild(li);
     }
 
@@ -167,8 +190,15 @@ export async function renderEntityTree(container = document.getElementById(TREE_
   const renderId = ++renderCount;
   let extraction;
   let entries;
+  let schemas;
+  let details;
   try {
-    [extraction, entries] = await Promise.all([getAllExtractions(), getAllEntries()]);
+    [extraction, entries, schemas, details] = await Promise.all([
+      getAllExtractions(),
+      getAllEntries(),
+      getAllFormSchemas(),
+      getAllEntityDetails(),
+    ]);
   } catch (err) {
     console.error("Context-Prompter: failed to load entities.", err);
     if (renderId === renderCount) {
@@ -202,5 +232,22 @@ export async function renderEntityTree(container = document.getElementById(TREE_
     ])
   );
   const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
-  container.replaceChildren(createTree(model, entriesById, openState));
+
+  // Each merged entity's state, keyed by the entity's merged key.
+  const schemasByType = indexSchemas(schemas);
+  const detailsByKey = indexDetails(details);
+  const states = new Map();
+  for (const nodes of model.groups.values()) {
+    for (const node of nodes) {
+      states.set(
+        node.key,
+        getEntityState(
+          schemasByType.get(normalizeTypeKey(node.type)),
+          detailsByKey.get(entityDetailsKey(node.type, node.name))
+        )
+      );
+    }
+  }
+
+  container.replaceChildren(createTree(model, entriesById, openState, states));
 }

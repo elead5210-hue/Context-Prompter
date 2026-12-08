@@ -34,7 +34,9 @@ function init() {
   });
 
   // Refresh the Entity Types panel whenever a form schema is imported.
+  // The tree's state flags also depend on schemas, so it refreshes too.
   document.addEventListener("schema-saved", () => {
+    renderEntityTree();
     renderEntityTypes();
   });
 }

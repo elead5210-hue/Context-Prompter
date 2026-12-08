@@ -462,6 +462,29 @@ li {
   color: #b42318;
 }
 
+.entity-state {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.entity-state-2 {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.entity-state-3 {
+  border-color: #1a7f37;
+  color: #1a7f37;
+}
+
 .navbar {
   margin: 0 0 1.5rem;
   border-bottom: 1px solid var(--border);
