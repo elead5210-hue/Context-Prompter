@@ -1,4 +1,3 @@
-// FILE: js/prompt-dialog.js
 // Shows a generated prompt in a dialog with a copy-to-clipboard action.
 // Plain ES module; no bundler or transpiler required.
 

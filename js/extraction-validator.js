@@ -1,4 +1,3 @@
-// FILE: js/extraction-validator.js
 // Parses and validates the AI's JSON response before it is saved.
 // Plain ES module; no bundler or transpiler required.
 //

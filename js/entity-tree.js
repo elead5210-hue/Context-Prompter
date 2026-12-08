@@ -1,4 +1,3 @@
-// FILE: js/entity-tree.js
 // Renders the extracted entities as a collapsible tree:
 // type -> entity (merged by name) -> related actions and source entries.
 // Plain ES module; no bundler or transpiler required.

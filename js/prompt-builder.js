@@ -1,4 +1,3 @@
-// FILE: js/prompt-builder.js
 // Builds the AI prompt used to extract entities from an entry.
 // Plain ES module; no bundler or transpiler required.
 //

@@ -1,4 +1,3 @@
-// FILE: js/import-dialog.js
 // Lets the user paste the AI's JSON response for an entry and save it.
 // Plain ES module; no bundler or transpiler required.
 
